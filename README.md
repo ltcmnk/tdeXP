@@ -5,7 +5,7 @@ Aplicação Flask com autenticação usando Flask-Login a partir do Exercício 1
 ## 🎥 Vídeo de Demonstração
 
 ```
-[Coloque o link do vídeo aqui]
+https://youtu.be/T-RwNPSnrkw
 ```
 
 > O vídeo (até 5 minutos) deve mostrar: login com 2 usuários diferentes, navegação entre páginas, cadastro e remoção de sensores, atuadores e remoção de usuário (exceto admin e usuário logado), além do logout.
