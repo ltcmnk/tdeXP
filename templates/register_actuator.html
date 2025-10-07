@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% block title %}Novo Atuador · Sistema IoT{% endblock %}
+{% block content %}
+  <h1>Novo Atuador</h1>
+  <p style="margin-top:-.5rem; color:var(--text-dim); font-size:.8rem;">Registre um atuador.</p>
+  <form action="{{ url_for('actuators.add_actuator') }}" method="post" style="margin-top:1rem;">
+    <p>Nome do Atuador</p>
+    <input type="text" name="actuator" placeholder="Lâmpada Sala" required>
+    <p>Estado Inicial</p>
+    <select name="state" required>
+      <option value="">Selecione...</option>
+      <option value="Ligado">Ligado</option>
+      <option value="Desligado">Desligado</option>
+    </select>
+    <div style="margin-top:1.2rem; display:flex; gap:.6rem;">
+      <input type="submit" value="Cadastrar" class="btn">
+  <a href="{{ url_for('actuators.list_actuators') }}" class="btn outline" style="text-decoration:none;">Ver Atuadores</a>
+    </div>
+  </form>
+{% endblock %}

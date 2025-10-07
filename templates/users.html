@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block title %}Usuários · Sistema IoT{% endblock %}
+{% block content %}
+  <h1>Usuários</h1>
+  <p style="margin-top:-.6rem; color:var(--text-dim); font-size:.8rem;">Lista de credenciais cadastradas.</p>
+  {% if devices %}
+    <ul class="data-list" style="margin-top:1.3rem; max-width:520px;">
+      {% for key, value in devices.items() %}
+        <li>
+          <div style="font-weight:600;">{{ key }}</div>
+          <span>Senha: {{ value }}</span>
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p style="color:var(--text-dim); margin-top:1.2rem;">Nenhum usuário cadastrado.</p>
+  {% endif %}
+  <div style="margin-top:1.3rem;">
+  <a href="{{ url_for('auth.register_user') }}" class="btn">Novo Usuário</a>
+  <a href="{{ url_for('auth.home') }}" class="btn outline" style="margin-left:.5rem;">Voltar</a>
+  </div>
+{% endblock %}

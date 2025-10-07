@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% block title %}Atuadores · Sistema IoT{% endblock %}
+{% block content %}
+  <h1>Atuadores</h1>
+  <p style="margin-top:-.55rem; color:var(--text-dim); font-size:.8rem;">Lista de atuadores.</p>
+  {% if devices %}
+    <ul class="data-list" style="margin-top:1.2rem; max-width:600px;">
+      {% for key, value in devices.items() %}
+        <li><div style="font-weight:600;">{{ key }}</div><span>{{ value }}</span></li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p style="color:var(--text-dim); margin-top:1.2rem;">Nenhum atuador cadastrado.</p>
+  {% endif %}
+  <div style="margin-top:1.3rem; display:flex; gap:.6rem;">
+  <a href="{{ url_for('actuators.register_actuator') }}" class="btn">Novo Atuador</a>
+  <a href="{{ url_for('actuators.remove_actuator') }}" class="btn outline">Remover</a>
+  </div>
+{% endblock %}

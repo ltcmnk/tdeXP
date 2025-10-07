@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block title %}Login · Sistema IoT{% endblock %}
+{% block content %}
+  <h1>Bem-vindo</h1>
+  <p style="margin-top:-.6rem; color:var(--text-dim);">Faça login para acessar o painel de dispositivos.</p>
+  <form action="{{ url_for('auth.login') }}" method="post" style="margin-top:1.4rem;">
+    {% if next %}
+      <input type="hidden" name="next" value="{{ next }}">
+    {% endif %}
+    <p>Usuário</p>
+    <input type="text" name="user" placeholder="Ex: admin" required>
+    <p>Senha</p>
+    <input type="password" name="password" placeholder="••••••" required>
+    <div style="margin-top:1.1rem; display:flex; gap:.6rem;">
+      <input type="submit" value="Entrar" class="btn">
+      <a href="https://flask-login.readthedocs.io/en/latest/" target="_blank" class="btn outline" style="text-decoration:none;">Ajuda</a>
+    </div>
+  </form>
+  <div style="margin-top:1.4rem; font-size:.75rem; color:var(--text-dim); line-height:1.4;">
+    <strong>Usuários de teste:</strong> admin / adm123 &nbsp;·&nbsp; user2 / user2123
+  </div>
+{% endblock %}

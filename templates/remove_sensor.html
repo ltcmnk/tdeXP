@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% block title %}Remover Sensor · Sistema IoT{% endblock %}
+{% block content %}
+  <h1>Remover Sensor</h1>
+  <p style="margin-top:-.55rem; color:var(--text-dim); font-size:.8rem;">Selecione um sensor para exclusão.</p>
+  {% if devices %}
+  <form action="{{ url_for('sensors.del_sensor') }}" method="post" style="margin-top:1.1rem; max-width:480px;">
+      <p>Sensor</p>
+      <select name="sensor" required>
+        <option value="">Selecione um sensor...</option>
+        {% for key in devices.keys() %}
+          <option value="{{ key }}">{{ key }}</option>
+        {% endfor %}
+      </select>
+      <div style="margin-top:1.1rem; display:flex; gap:.6rem;">
+        <input type="submit" value="Remover" class="btn danger" onclick="return confirm('Tem certeza que deseja remover este sensor?')">
+  <a href="{{ url_for('sensors.list_sensors') }}" class="btn outline" style="text-decoration:none;">Ver Sensores</a>
+      </div>
+    </form>
+  {% else %}
+    <p style="color:var(--text-dim); margin-top:1.2rem;">Nenhum sensor cadastrado para remover.</p>
+  {% endif %}
+{% endblock %}

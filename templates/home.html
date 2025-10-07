@@ -1,0 +1,60 @@
+{% extends 'base.html' %}
+{% block title %}Dashboard · Sistema IoT{% endblock %}
+{% block content %}
+  <h1>Painel de Dispositivos</h1>
+  <p style="margin-top:-.4rem; color:var(--text-dim); font-size:.9rem;">Visão geral dos sensores e atuadores cadastrados.</p>
+
+  <div class="card-grid" style="margin-top:1.4rem;">
+    <div class="card">
+      <h3>Sensores <small>{{ sensors|length if sensors else 0 }}</small></h3>
+      {% if sensors %}
+        <ul class="data-list">
+          {% for nome, valor in sensors.items() %}
+            <li><div>{{ nome }}</div><span>{{ valor }}</span></li>
+          {% endfor %}
+        </ul>
+      {% else %}
+        <p style="color:var(--text-dim); font-size:.8rem;">Nenhum sensor cadastrado.</p>
+      {% endif %}
+      <div style="margin-top:.8rem; display:flex; gap:.5rem;">
+  <a class="btn secondary" href="{{ url_for('sensors.register_sensor') }}">Novo</a>
+  <a class="btn outline" href="{{ url_for('sensors.list_sensors') }}">Ver todos</a>
+      </div>
+    </div>
+    <div class="card">
+      <h3>Atuadores <small>{{ actuators|length if actuators else 0 }}</small></h3>
+      {% if actuators %}
+        <ul class="data-list">
+          {% for nome, valor in actuators.items() %}
+            <li><div>{{ nome }}</div><span>{{ valor }}</span></li>
+          {% endfor %}
+        </ul>
+      {% else %}
+        <p style="color:var(--text-dim); font-size:.8rem;">Nenhum atuador cadastrado.</p>
+      {% endif %}
+      <div style="margin-top:.8rem; display:flex; gap:.5rem;">
+  <a class="btn secondary" href="{{ url_for('actuators.register_actuator') }}">Novo</a>
+  <a class="btn outline" href="{{ url_for('actuators.list_actuators') }}">Ver todos</a>
+      </div>
+    </div>
+    <div class="card">
+      <h3>Usuários <small>{{ users|length if users else 2 }}</small></h3>
+      <p style="color:var(--text-dim); font-size:.75rem; margin-top:.2rem;">Gerencie usuários autorizados a acessar o sistema.</p>
+      <div style="margin-top:1rem; display:flex; gap:.6rem; flex-wrap:wrap;">
+  <a class="btn secondary" href="{{ url_for('auth.register_user') }}">Novo</a>
+  <a class="btn outline" href="{{ url_for('auth.list_users') }}">Ver todos</a>
+      </div>
+    </div>
+  </div>
+
+  <h2 style="margin-top:2.2rem;">Ações Rápidas</h2>
+  <div class="menu-grid">
+  <a class="menu-item" href="{{ url_for('sensors.register_sensor') }}">Cadastrar Sensor <small>Adicionar novo sensor</small></a>
+  <a class="menu-item" href="{{ url_for('actuators.register_actuator') }}">Cadastrar Atuador <small>Adicionar novo atuador</small></a>
+  <a class="menu-item" href="{{ url_for('sensors.remove_sensor') }}">Remover Sensor <small>Excluir sensor existente</small></a>
+  <a class="menu-item" href="{{ url_for('actuators.remove_actuator') }}">Remover Atuador <small>Excluir atuador existente</small></a>
+  <a class="menu-item" href="{{ url_for('auth.register_user') }}">Cadastrar Usuário <small>Adicionar credenciais</small></a>
+  <a class="menu-item" href="{{ url_for('auth.list_users') }}">Usuários Cadastrados <small>Visualizar contas</small></a>
+  <a class="menu-item" href="{{ url_for('auth.remove_user') }}">Remover Usuário <small>Excluir conta existente</small></a>
+  </div>
+{% endblock %}

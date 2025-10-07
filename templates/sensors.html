@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% block title %}Sensores · Sistema IoT{% endblock %}
+{% block content %}
+  <h1>Sensores</h1>
+  <p style="margin-top:-.55rem; color:var(--text-dim); font-size:.8rem;">Lista de sensores.</p>
+  {% if devices %}
+    <ul class="data-list" style="margin-top:1.2rem; max-width:600px;">
+      {% for key, value in devices.items() %}
+        <li><div style="font-weight:600;">{{ key }}</div><span>{{ value }}</span></li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p style="color:var(--text-dim); margin-top:1.2rem;">Nenhum sensor cadastrado.</p>
+  {% endif %}
+  <div style="margin-top:1.3rem; display:flex; gap:.6rem;">
+  <a href="{{ url_for('sensors.register_sensor') }}" class="btn">Novo Sensor</a>
+  <a href="{{ url_for('sensors.remove_sensor') }}" class="btn outline">Remover</a>
+  </div>
+{% endblock %}

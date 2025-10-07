@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block title %}Novo Sensor · Sistema IoT{% endblock %}
+{% block content %}
+  <h1>Novo Sensor</h1>
+  <p style="margin-top:-.5rem; color:var(--text-dim); font-size:.8rem;">Registre um sensor.</p>
+  <form action="{{ url_for('sensors.add_sensor') }}" method="post" style="margin-top:1rem;">
+    <p>Nome do Sensor</p>
+    <input type="text" name="sensor" placeholder="Temperatura Sala" required>
+    <p>Estado Inicial</p>
+    <input type="text" name="value" placeholder="Ex: 25°C" required>
+    <div style="margin-top:1.2rem; display:flex; gap:.6rem;">
+      <input type="submit" value="Cadastrar" class="btn">
+  <a href="{{ url_for('sensors.list_sensors') }}" class="btn outline" style="text-decoration:none;">Ver Sensores</a>
+    </div>
+  </form>
+{% endblock %}

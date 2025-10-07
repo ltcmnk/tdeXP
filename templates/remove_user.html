@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% block title %}Remover Usuário · Sistema IoT{% endblock %}
+{% block content %}
+  <h1>Remover Usuário</h1>
+  <p style="margin-top:-.55rem; color:var(--text-dim); font-size:.8rem;">Selecione um usuário para exclusão (admin protegido / você mesmo bloqueado).</p>
+  {% if devices %}
+  <form action="{{ url_for('auth.del_user') }}" method="post" style="margin-top:1.1rem; max-width:480px;">
+      <p>Usuário</p>
+      <select name="user" required>
+        <option value="">Selecione...</option>
+        {% for key, value in devices.items() %}
+          {% if key != current %}
+            <option value="{{ key }}" {% if key == 'admin' %}disabled{% endif %}>{{ key }}{% if key == 'admin' %} (protegido){% endif %}</option>
+          {% endif %}
+        {% endfor %}
+      </select>
+      <div style="margin-top:1.1rem; display:flex; gap:.6rem;">
+        <input type="submit" value="Remover" class="btn danger" onclick="return confirm('Remover este usuário?')">
+  <a href="{{ url_for('auth.list_users') }}" class="btn outline" style="text-decoration:none;">Voltar</a>
+      </div>
+    </form>
+  {% else %}
+    <p style="color:var(--text-dim); margin-top:1.2rem;">Nenhum usuário cadastrado.</p>
+  {% endif %}
+{% endblock %}
